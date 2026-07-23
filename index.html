@@ -1,0 +1,1584 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Lidnes Barreto · Nutricionista</title>
+    <meta
+      name="description"
+      content="Nutricionista em Nova Iguaçu (RJ). Emagrecimento, metabolismo e saúde da mulher. Atendimento presencial e online. Agendamento via WhatsApp."
+    />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ══════════════════════════════════════════
+   CONFIGURAÇÃO DO CLIENTE — edite só aqui
+   ══════════════════════════════════════════ */
+      :root {
+        /* Paleta real da Lidnes Barreto — tons do Instagram */
+        --cor: #b58668;
+        --cor-rgb: 181, 134, 104;
+        --cor-escura: #8e6449;
+        --clay: #ba8961;
+        --verde: #657159;
+        --verde-rgb: 101, 113, 89;
+        --fonte-nome: "Cormorant Garamond", serif;
+        --fonte-corpo: "Jost", sans-serif;
+        --padrao: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23B58668' fill-opacity='0.06'/%3E%3C/svg%3E");
+      }
+      /* ══ MODO CLARO (padrão) — clean, calmo ══ */
+      :root {
+        --bg: #fdf9f5;
+        --bg2: #faf6f0;
+        --bg3: rgba(61, 46, 35, 0.04);
+        --borda: #e5ded4;
+        --texto: #3d2e23;
+        --texto2: #7a6959;
+        --texto3: rgba(74, 59, 48, 0.4);
+        --sombra: rgba(61, 46, 35, 0.15);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--bg);
+        background-image: var(--padrao);
+        color: var(--texto);
+        font-family: var(--fonte-corpo);
+        font-weight: 300;
+        min-height: 100dvh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 32px 16px 48px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      /* ══ ANIMAÇÕES ══ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .reveal.v {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .pop {
+        opacity: 0;
+        transform: scale(0.94);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .pop.v {
+        opacity: 1;
+        transform: scale(1);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes girar {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes desenharLinha {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes pulsarBtn {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(var(--cor-rgb), 0);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(var(--cor-rgb), 0.14);
+        }
+      }
+
+      /* ══ TOPO ══ */
+      .topo-linha {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--verde),
+          transparent
+        );
+        border-radius: 99px;
+        margin-bottom: 36px;
+        animation: fadeIn 1s 0.2s both;
+      }
+
+      /* ══ CABEÇALHO ══ */
+      .cabecalho {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .foto-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 18px;
+      }
+      .foto-linha {
+        position: absolute;
+        inset: -20px;
+        width: 136px;
+        height: 136px;
+        opacity: 0.42;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .foto-linha path {
+        fill: none;
+        stroke: var(--cor-escura);
+        stroke-width: 1;
+        stroke-linecap: round;
+        stroke-dasharray: 430;
+        stroke-dashoffset: 430;
+        animation: desenharLinha 2.1s ease-out 0.15s both;
+      }
+      .foto-anel {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        /* background: conic-gradient(var(--cor), var(--verde), var(--clay), var(--cor)); */
+        background-color: var(--clay);
+        animation: girar 9s linear infinite;
+        z-index: 0;
+      }
+      .foto-anel::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: var(--bg);
+      }
+      .foto-flip {
+        position: relative;
+        z-index: 1;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto;
+        perspective: 800px;
+      }
+      .foto-flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: moedaGirar 9s ease-in-out infinite;
+      }
+      .foto-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .foto-face-back {
+        transform: rotateY(180deg);
+      }
+      @keyframes moedaGirar {
+        0%,
+        42% {
+          transform: rotateY(0deg);
+        }
+        50%,
+        92% {
+          transform: rotateY(180deg);
+        }
+        100% {
+          transform: rotateY(360deg);
+        }
+      }
+      .nome {
+        font-family: var(--fonte-nome);
+        font-size: 26px;
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1.2;
+        margin-bottom: 5px;
+        color: var(--clay);
+      }
+      .profissao {
+        font-size: 12px;
+        color: var(--cor);
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        margin-bottom: 4px;
+      }
+      .crp {
+        font-size: 11px;
+        color: var(--texto3);
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .local {
+        font-size: 13px;
+        color: var(--texto2);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .selos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .selo {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        border: 1px solid rgba(var(--verde-rgb), 0.35);
+        color: var(--verde);
+        background: rgba(var(--verde-rgb), 0.1);
+        font-weight: 500;
+      }
+
+      /* ══ SOBRE ══ */
+      .sobre {
+        margin-bottom: 24px;
+      }
+      .sobre-btn {
+        width: 100%;
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        color: var(--texto);
+        font-size: 13px;
+        font-weight: 500;
+        font-family: var(--fonte-corpo);
+        transition: border-color 0.2s;
+      }
+      .sobre-btn:hover {
+        border-color: rgba(var(--cor-rgb), 0.4);
+      }
+      .sobre-seta {
+        transition: transform 0.3s;
+        color: var(--texto2);
+      }
+      .sobre-btn[aria-expanded="true"] .sobre-seta {
+        transform: rotate(180deg);
+      }
+      .sobre-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .sobre-body p {
+        overflow: hidden;
+        padding: 14px 16px 4px;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: var(--texto2);
+        text-align: justify;
+      }
+      .sobre-body.open p {
+        opacity: 1;
+        transition: opacity 0.3s ease 0.1s;
+      }
+
+      /* ══ DIVISOR ══ */
+      hr {
+        border: none;
+        border-top: 1px solid var(--borda);
+        margin: 0 0 24px;
+      }
+
+      /* ══ BOTÕES ══ */
+      .acoes {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--texto);
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        transition:
+          background 0.18s,
+          border-color 0.18s,
+          transform 0.12s;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        font-family: var(--fonte-corpo);
+        width: 100%;
+        text-align: left;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn:hover {
+        background: rgba(var(--cor-rgb), 0.07);
+        border-color: rgba(var(--cor-rgb), 0.3);
+      }
+      .btn-p {
+        background: var(--cor);
+        border-color: var(--cor);
+        color: #fff;
+        font-weight: 600;
+        animation: pulsarBtn 3s ease-in-out infinite;
+      }
+      .btn-p:hover {
+        filter: brightness(1.06);
+        border-color: var(--cor);
+        color: var(--cor-escura);
+      }
+      .btn-ico {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .btn-p .btn-ico {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .btn-lbl {
+        flex: 1;
+      }
+      .btn-sub {
+        font-size: 11px;
+        font-weight: 300;
+        opacity: 0.7;
+        display: block;
+        margin-top: 1px;
+      }
+      .btn-arr {
+        opacity: 0.35;
+        flex-shrink: 0;
+      }
+      .feedback {
+        font-size: 11px;
+        color: var(--cor);
+        margin-top: 2px;
+        display: none;
+        font-weight: 500;
+      }
+      .feedback.on {
+        display: block;
+      }
+
+      /* ══ GALERIA ══ */
+      .sec-titulo {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--texto2);
+        margin-bottom: 12px;
+      }
+      .galeria-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .gitem {
+        aspect-ratio: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        background: var(--bg2);
+      }
+      .gitem img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+      .gitem:hover img {
+        transform: scale(1.06);
+      }
+      .gitem-over {
+        position: absolute;
+        inset: 0;
+        background: rgba(var(--cor-rgb), 0.18);
+        opacity: 0;
+        transition: opacity 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .gitem:hover .gitem-over {
+        opacity: 1;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(20, 20, 15, 0.93);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+      .lightbox.on {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+        border-radius: 12px;
+        object-fit: contain;
+        display: block;
+      }
+      .lb-close {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 10000;
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.lb-open {
+        overflow: hidden;
+      }
+
+      /* ══ MODAL AGENDAMENTO ══ */
+      .modal-agenda {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(20, 16, 12, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+      .modal-agenda.on {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .modal-agenda-box {
+        width: 100%;
+        max-width: 420px;
+        height: 85vh;
+        background: var(--bg);
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-agenda-box iframe {
+        flex: 1;
+        width: 100%;
+        border: none;
+      }
+      .modal-agenda-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .modal-agenda-fallback {
+        text-align: center;
+        font-size: 12px;
+        color: var(--texto2);
+        padding: 8px;
+        border-top: 1px solid var(--borda);
+      }
+      .modal-agenda-fallback a {
+        color: var(--cor);
+        font-weight: 600;
+      }
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* ══ FORMAÇÃO (scroll horizontal) ══ */
+      .form-scroll {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--clay) transparent;
+      }
+      .form-scroll::-webkit-scrollbar {
+        height: 4px;
+      }
+      .form-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .form-scroll::-webkit-scrollbar-thumb {
+        background: var(--clay);
+        border-radius: 4px;
+      }
+      .form-card {
+        flex: 0 0 auto;
+        width: 190px;
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 14px 15px;
+        scroll-snap-align: start;
+      }
+      .form-eyebrow {
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--cor);
+        font-weight: 600;
+        margin-bottom: 7px;
+      }
+      .form-txt {
+        font-size: 13px;
+        color: var(--texto);
+        font-family: var(--fonte-nome);
+        font-style: italic;
+        line-height: 1.5;
+      }
+
+      /* ══ FRASES (carrossel) ══ */
+      .frases-carrossel {
+        margin-bottom: 24px;
+      }
+      .carrossel {
+        overflow: hidden;
+        border-radius: 12px;
+        position: relative;
+      }
+      .f-track {
+        display: flex;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .frase {
+        min-width: 100%;
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 20px 16px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .frase-txt {
+        font-family: var(--fonte-nome);
+        font-style: italic;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--texto);
+      }
+      .f-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .f-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--borda);
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .f-dot.on {
+        background: var(--clay);
+        transform: scale(1.3);
+      }
+
+      /* ══ HORÁRIOS ══ */
+      .horarios {
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 24px;
+      }
+      .horarios-fuso {
+        font-size: 11px;
+        color: var(--texto3);
+        margin: -4px 0 12px;
+      }
+      .hitem {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        padding: 5px 0;
+        gap: 10px;
+      }
+      .hitem + .hitem {
+        border-top: 1px solid var(--borda);
+      }
+      .hdia {
+        color: var(--texto);
+      }
+      .hhora {
+        color: var(--verde);
+        font-weight: 500;
+        text-align: right;
+      }
+      .hfech {
+        color: var(--texto3);
+        font-style: italic;
+        font-size: 12px;
+      }
+
+      /* ══ PIX CARD ══ */
+      .pix-card {
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .pix-tipo {
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--cor);
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .pix-chave {
+        font-size: 13px;
+        color: var(--texto);
+        word-break: break-all;
+      }
+      .pix-btn {
+        flex-shrink: 0;
+        background: none;
+        border: 1px solid var(--cor);
+        color: var(--cor);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-family: var(--fonte-corpo);
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .pix-btn:hover {
+        background: var(--cor);
+        color: #fff;
+      }
+
+      /* ══ FOTOS ══ */
+      .svc {
+        border: 1px solid var(--borda);
+        border-radius: 11px;
+        margin-bottom: 7px;
+        overflow: hidden;
+        background: var(--bg3);
+      }
+      .svc-h {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 15px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: var(--texto);
+        font-family: var(--fonte-corpo);
+        font-size: 13.5px;
+        font-weight: 500;
+        text-align: left;
+        transition: color 0.2s;
+      }
+      .svc-h:hover {
+        color: var(--cor);
+      }
+      .svc-preco {
+        font-weight: 600;
+        color: var(--cor);
+        font-size: 14px;
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .svc-arr {
+        color: var(--texto3);
+        transition: transform 0.3s;
+        flex-shrink: 0;
+      }
+      .svc-h[aria-expanded="true"] .svc-arr {
+        transform: rotate(180deg);
+      }
+      .svc-d {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .svc-d p {
+        overflow: hidden;
+        padding: 0 15px 13px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        font-size: 13px;
+        color: var(--texto2);
+        line-height: 1.6;
+      }
+      .svc-d.open p {
+        opacity: 1;
+        transition: opacity 0.25s ease 0.08s;
+      }
+
+      /* ══ TAGS ══ */
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 24px;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: var(--bg3);
+        border: 1px solid var(--borda);
+        color: var(--verde);
+      }
+
+      /* ══ RODAPÉ ══ */
+      .rodape {
+        text-align: center;
+        font-size: 11px;
+        color: var(--texto3);
+        padding-top: 8px;
+      }
+
+      .rodape p {
+        margin-bottom: 8px;
+      }
+
+      .rodape a {
+        color: var(--texto3);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="lightbox" id="lb">
+      <button class="lb-close" id="lb-close">✕</button
+      ><img id="lb-img" src="" alt="" />
+    </div>
+
+    <main class="card">
+      <div class="topo-linha"></div>
+
+      <!-- CABEÇALHO -->
+      <header class="cabecalho pop">
+        <div class="foto-wrapper">
+          <svg class="foto-linha" viewBox="0 0 136 136">
+            <path
+              d="M68 6 C 106 6, 130 30, 130 68 C 130 106, 106 130, 68 130 C 30 130, 6 106, 6 68 C 6 39, 23 15, 54 7"
+            />
+          </svg>
+          <div class="foto-anel"></div>
+          <div class="foto-flip">
+            <div class="foto-flip-inner">
+              <img
+                class="foto-face foto-face-front"
+                src="logo.jpg"
+                alt="Lidnes Barreto"
+              />
+              <img
+                class="foto-face foto-face-back"
+                src="foto.jpg"
+                alt="Lidnes Barreto"
+              />
+            </div>
+          </div>
+        </div>
+        <h1 class="nome">Lidnes Barreto</h1>
+        <p class="profissao">Nutricionista</p>
+        <p class="local">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+            />
+            <circle cx="12" cy="9" r="2.5" /></svg
+          >Nova Iguaçu, RJ
+        </p>
+        <div class="selos">
+          <span class="selo">✦ Presencial e online</span>
+        </div>
+      </header>
+
+      <!-- SOBRE -->
+      <div class="sobre reveal">
+        <button
+          class="sobre-btn"
+          id="sobre-btn"
+          aria-expanded="false"
+          aria-controls="sobre-body"
+        >
+          Sobre mim
+          <svg
+            class="sobre-seta"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div class="sobre-body" id="sobre-body">
+          <p>
+            Sou nutricionista e atendo mulheres que buscam, além de perder peso,
+            se sentir bem no próprio corpo, com energia, autoestima e saúde.
+            Antes da nutrição fui professora de Português e Espanhol, e essa
+            vivência mudou a forma como conduzo uma consulta: não basta
+            prescrever, é preciso ensinar. Acredito em reeducação alimentar de
+            verdade, com estratégia, acolhimento e consistência; sem dietas
+            impossíveis nem promessa de resultado relâmpago. Só o que cabe na
+            sua vida e se sustenta a longo prazo. Meu foco são mulheres que
+            querem emagrecer com saúde, cuidar do corpo como um todo pela
+            alimentação e resolver queixas como TPM, alterações hormonais,
+            pós-parto e menopausa.
+          </p>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- BOTÕES -->
+      <section class="acoes reveal">
+        <a
+          class="btn btn-p"
+          href="https://wa.me/5521975768469?text=Ol%C3%A1%2C%20vi%20seu%20cart%C3%A3o%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20consultas."
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="btn-ico"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+              />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.547 5.874L.057 23.357a.75.75 0 00.917.908l5.623-1.472A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.5-5.25-1.373l-.378-.213-3.916 1.026 1.043-3.807-.233-.38A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+              /></svg
+          ></span>
+          <span class="btn-lbl">Chamar no WhatsApp</span>
+          <svg
+            class="btn-arr"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+
+        <div>
+          <a
+            class="btn"
+            id="btn-agendar"
+            href="https://web.pritweb.app/business/nutricionista-lidnes-barreto"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="btn-ico"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" /></svg
+            ></span>
+            <span class="btn-lbl"
+              >Agendar consulta
+              <span class="btn-sub">Sistema de agendamento online</span></span
+            >
+          </a>
+        </div>
+
+        <button class="btn" id="btn-tel">
+          <span class="btn-ico"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path
+                d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
+              /></svg
+          ></span>
+          <span class="btn-lbl"
+            >Copiar número
+            <span class="btn-sub">(21) 97576-8469</span>
+            <span class="feedback" id="fb-tel">✓ Copiado!</span></span
+          >
+        </button>
+
+        <a
+          class="btn"
+          href="https://www.instagram.com/lidnesbarreto.nutri/"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="btn-ico"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle
+                cx="17.5"
+                cy="6.5"
+                r="1"
+                fill="currentColor"
+                stroke="none"
+              /></svg
+          ></span>
+          <span class="btn-lbl"
+            >Instagram
+            <span class="btn-sub">@lidnesbarreto.nutri</span>
+          </span>
+        </a>
+
+        <a
+          class="btn"
+          href="https://www.facebook.com/lidnes.barreto/"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="btn-ico"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"
+              /></svg
+          ></span>
+          <span class="btn-lbl"
+            >Facebook <span class="btn-sub">@lidnes.barreto</span></span
+          >
+        </a>
+
+        <a
+          class="btn"
+          href="https://www.linkedin.com/in/lidnes-barreto-350080313/"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="btn-ico"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"
+              /></svg
+          ></span>
+          <span class="btn-lbl">LinkedIn</span>
+        </a>
+
+        <button class="btn" id="btn-vcf">
+          <span class="btn-ico"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" /></svg
+          ></span>
+          <span class="btn-lbl"
+            >Salvar contato
+            <span class="btn-sub">Abre nos Contatos do celular</span></span
+          >
+          <svg
+            class="btn-arr"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
+            />
+          </svg>
+        </button>
+      </section>
+
+      <hr />
+      <!-- COMO TRABALHO — 4 pilares -->
+      <section class="reveal" style="margin-bottom: 24px">
+        <p class="sec-titulo">Como eu trabalho</p>
+        <div class="form-scroll">
+          <div class="form-card">
+            <span class="form-eyebrow">Escuta ativa</span>
+            <p class="form-txt">
+              Entendo seu histórico, sua rotina e suas metas antes de propor
+              qualquer mudança.
+            </p>
+          </div>
+          <div class="form-card">
+            <span class="form-eyebrow">Estratégia clínica</span>
+            <p class="form-txt">
+              Plano alimentar individualizado, baseado em evidência e na sua
+              realidade.
+            </p>
+          </div>
+          <div class="form-card">
+            <span class="form-eyebrow">Educação nutricional</span>
+            <p class="form-txt">
+              Você aprende a escolher, combinar e substituir sozinha, entendendo
+              o porquê de cada escolha.
+            </p>
+          </div>
+          <div class="form-card">
+            <span class="form-eyebrow">Acompanhamento</span>
+            <p class="form-txt">
+              Retornos frequentes para ajustar o plano e comemorar cada
+              evolução.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- FRASES -->
+      <section class="frases-carrossel reveal">
+        <div class="carrossel">
+          <div class="f-track" id="f-track">
+            <div class="frase">
+              <p class="frase-txt">
+                Cuidar de você é um ato de amor próprio.
+              </p>
+            </div>
+            <div class="frase">
+              <p class="frase-txt">
+                Cinco frentes de cuidado que se cruzam para cobrir o que a mulher moderna precisa: corpo, metabolismo, pele, hormônios e rotina.
+              </p>
+            </div>
+            <div class="frase">
+              <p class="frase-txt">
+                Saúde de verdade é ter energia para viver o que importa. E isso começa no prato.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="f-dots" id="f-dots">
+          <button class="f-dot on" data-i="0"></button>
+          <button class="f-dot" data-i="1"></button>
+          <button class="f-dot" data-i="2"></button>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- HORÁRIOS -->
+      <section class="horarios reveal">
+        <p class="sec-titulo" style="margin-bottom: 6px">
+          Horário de atendimento
+        </p>
+        <p class="horarios-fuso">horário de Brasília</p>
+        <div class="hitem">
+          <span class="hdia">Seg. a sex.</span>
+          <span class="hhora">09:00 - 18:00</span>
+        </div>
+        <div class="hitem">
+          <span class="hdia">Sáb. e Dom.</span>
+          <span class="hfech">Fechado</span>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- ÁREAS DE ATENDIMENTO -->
+      <section class="reveal" style="margin-bottom: 24px">
+        <p class="sec-titulo">Atendimentos</p>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Emagrecimento &amp; Metabolismo
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Plano alimentar individualizado para perda de peso sustentável,
+              com foco em equilíbrio hormonal, saciedade e consistência a longo
+              prazo.
+            </p>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Saúde da Mulher
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Protocolo nutricional para TPM, alterações hormonais, SOP, pré e
+              pós-parto, fertilidade e transição para a menopausa.
+            </p>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Nutrição Estética
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Alimentação estratégica para pele, cabelo, unhas e combate à
+              celulite e à flacidez. A beleza começa pelo que você coloca no
+              prato.
+            </p>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Consulta Online &amp; Presencial
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Atendimento presencial em Nova Iguaçu (RJ) para quem quer contato
+              próximo, e online por videochamada para pacientes de qualquer
+              lugar do Brasil.
+            </p>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Receitas &amp; Treinos
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Material de apoio com receitas práticas, combinações inteligentes
+              de refeições e orientações de treino alinhadas ao seu objetivo.
+            </p>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-h" aria-expanded="false">
+            Retornos &amp; Ajustes
+            <svg
+              class="svc-arr"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="svc-d">
+            <p>
+              Acompanhamento periódico para calibrar o plano, monitorar evolução
+              e garantir que os resultados se mantenham com leveza.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAGS -->
+      <div class="reveal">
+        <p class="sec-titulo">Especialidades</p>
+        <div class="tags">
+          <span class="tag">Emagrecimento</span>
+          <span class="tag">Metabolismo</span>
+          <span class="tag">Saúde da mulher</span>
+          <span class="tag">Nutrição estética</span>
+          <span class="tag">Receitas</span>
+          <span class="tag">Treinos</span>
+          <span class="tag">Reeducação alimentar</span>
+        </div>
+      </div>
+
+      <hr />
+
+      <footer class="rodape">
+        <p>© 2026 Lidnes Barreto · Todos os direitos reservados</p>
+        <a
+          href="https://appoio.github.io/portfolio-appoio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >APPOIO</a
+        >
+      </footer>
+    </main>
+
+    <div class="modal-agenda" id="modal-agenda">
+      <div class="modal-agenda-box">
+        <button class="modal-agenda-close" id="modal-agenda-close">✕</button>
+        <iframe
+          src="https://web.pritweb.app/business/nutricionista-lidnes-barreto"
+          loading="lazy"
+        ></iframe>
+        <p class="modal-agenda-fallback">
+          Não carregou?
+          <a
+            href="https://web.pritweb.app/business/nutricionista-lidnes-barreto"
+            target="_blank"
+            rel="noopener"
+            >Abrir agendamento em nova aba</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // ══ CONFIG — edite aqui para cada cliente ══
+      const C = {
+        nome: "Lidnes Barreto",
+        tel: "5521975768469",
+        telLabel: "(21) 97576-8469",
+        site: window.location.href,
+      };
+
+      // ══ REVEAL ══
+      const obs = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("v");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal,.pop")
+        .forEach((el) => obs.observe(el));
+      setTimeout(
+        () =>
+          document.querySelectorAll(".reveal,.pop").forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight)
+              el.classList.add("v");
+          }),
+        60,
+      );
+
+      // ══ FRASES (carrossel) ══
+      let fi = 0;
+      const fTrack = document.getElementById("f-track");
+      const fDots = document.querySelectorAll("#f-dots .f-dot");
+      const fTotal = document.querySelectorAll("#f-track .frase").length;
+      function fGoTo(i) {
+        fi = (i + fTotal) % fTotal;
+        fTrack.style.transform = `translateX(-${fi * 100}%)`;
+        fDots.forEach((d, j) => d.classList.toggle("on", j === fi));
+      }
+      fDots.forEach((d) =>
+        d.addEventListener("click", () => fGoTo(+d.dataset.i)),
+      );
+      let fAp = setInterval(() => fGoTo(fi + 1), 4500);
+      fTrack.parentElement.addEventListener("pointerenter", () =>
+        clearInterval(fAp),
+      );
+      fTrack.parentElement.addEventListener("pointerleave", () => {
+        fAp = setInterval(() => fGoTo(fi + 1), 4500);
+      });
+      let ftx = 0;
+      fTrack.addEventListener(
+        "touchstart",
+        (e) => {
+          ftx = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      fTrack.addEventListener("touchend", (e) => {
+        const d = ftx - e.changedTouches[0].clientX;
+        if (Math.abs(d) > 40) fGoTo(fi + (d > 0 ? 1 : -1));
+      });
+
+      // ══ ACORDEÃO — ÁREAS DE ATENDIMENTO ══
+      document.querySelectorAll(".svc-h").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          document.querySelectorAll(".svc-h").forEach((b) => {
+            b.setAttribute("aria-expanded", "false");
+            const d = b.nextElementSibling;
+            d.classList.remove("open");
+            d.style.maxHeight = "0px";
+          });
+          if (!open) {
+            btn.setAttribute("aria-expanded", "true");
+            const d = btn.nextElementSibling;
+            d.classList.add("open");
+            d.style.maxHeight = d.scrollHeight + "px";
+          }
+        });
+      });
+
+      // ══ SOBRE ══
+      const sobreBtn = document.getElementById("sobre-btn"),
+        sobreBody = document.getElementById("sobre-body");
+      sobreBtn.addEventListener("click", () => {
+        const open = sobreBtn.getAttribute("aria-expanded") === "true";
+        sobreBtn.setAttribute("aria-expanded", !open);
+        sobreBody.classList.toggle("open", !open);
+        sobreBody.style.maxHeight = !open
+          ? sobreBody.scrollHeight + "px"
+          : "0px";
+      });
+
+      // ══ COPIAR helpers ══
+      function copiar(texto, feedbackId) {
+        navigator.clipboard.writeText(texto).then(() => {
+          const f = document.getElementById(feedbackId);
+          f.classList.add("on");
+          setTimeout(() => f.classList.remove("on"), 2500);
+        });
+      }
+      document
+        .getElementById("btn-tel")
+        .addEventListener("click", () => copiar(C.telLabel, "fb-tel"));
+
+      // ══ LIGHTBOX ══
+      document.querySelectorAll(".gitem").forEach((item) => {
+        item.addEventListener("click", () => {
+          const img = item.querySelector("img");
+          if (!img) return;
+          document.getElementById("lb-img").src = img.src;
+          document.getElementById("lb").classList.add("on");
+          document.body.classList.add("lb-open");
+        });
+      });
+      function closeLb() {
+        document.getElementById("lb").classList.remove("on");
+        document.body.classList.remove("lb-open");
+      }
+      document.getElementById("lb-close").addEventListener("click", closeLb);
+      document.getElementById("lb").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("lb")) closeLb();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLb();
+      });
+
+      // ══ SALVAR VCF ══
+      document.getElementById("btn-vcf").addEventListener("click", () => {
+        const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${C.nome}\nTEL;TYPE=CELL:+${C.tel}\nURL:${C.site}\nEND:VCARD`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([vcf], { type: "text/vcard;charset=utf-8" }),
+        );
+        a.download = C.nome.replace(/\s+/g, "_") + ".vcf";
+        a.click();
+      });
+
+      // ══ MODAL AGENDAMENTO ══
+      document.getElementById("btn-agendar").addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("modal-agenda").classList.add("on");
+        document.body.classList.add("modal-open");
+      });
+      function fecharAgenda() {
+        document.getElementById("modal-agenda").classList.remove("on");
+        document.body.classList.remove("modal-open");
+      }
+      document
+        .getElementById("modal-agenda-close")
+        .addEventListener("click", fecharAgenda);
+      document.getElementById("modal-agenda").addEventListener("click", (e) => {
+        if (e.target.id === "modal-agenda") fecharAgenda();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") fecharAgenda();
+      });
+    </script>
+  </body>
+</html>
